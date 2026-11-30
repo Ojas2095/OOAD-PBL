@@ -1,11 +1,16 @@
 // Shared visual language for entity types — one source of truth for the graph,
 // the entities browser, search matches, and chat citations.
 export const ENTITY_COLORS: Record<string, string> = {
+  MODEL: '#38bdf8',       // cyan
+  DIAGRAM: '#f472b6',     // pink
+  CASE_STUDY: '#fbbf24',  // amber
+  COMPONENT: '#22d3ee',   // teal
+  ACTOR: '#34d399',       // emerald
+  CONCEPT: '#a78bfa',     // purple
   PERSON: '#38bdf8',
   ORGANIZATION: '#34d399',
   LOCATION: '#fbbf24',
   EVENT: '#f472b6',
-  CONCEPT: '#a78bfa',
   TECHNOLOGY: '#22d3ee',
   OBJECT: '#fb923c',
   TOPIC: '#94a3b8',

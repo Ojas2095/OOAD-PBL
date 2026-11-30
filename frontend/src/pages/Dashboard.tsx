@@ -9,18 +9,18 @@ import { Button, EmptyState, MetricCard, Page, PageHeader, Panel, SectionLabel, 
 import { fmtDate, type ChunkOut, type DocumentOut, type EntityOut, type GraphOut } from '../types'
 
 const PIPELINE = [
-  { icon: FileText, label: 'Documents' },
-  { icon: Tags, label: 'Entities' },
-  { icon: Network, label: 'Graph' },
-  { icon: Search, label: 'Hybrid retrieval' },
-  { icon: MessageSquare, label: 'Grounded answers' },
+  { icon: FileText, label: 'OOAD Textbook' },
+  { icon: Tags, label: '718 Chunks' },
+  { icon: Waypoints, label: 'UML Entities' },
+  { icon: Network, label: 'Knowledge Graph' },
+  { icon: MessageSquare, label: 'Grounded QA' },
 ]
 
 const ACTIONS = [
-  { to: '/app/documents', icon: Upload, title: 'Upload a document', desc: 'Add a source to your knowledge base', accent: '#22d3ee' },
-  { to: '/app/chat', icon: MessageSquare, title: 'Ask a question', desc: 'Grounded answers with evidence', accent: '#8b5cf6' },
-  { to: '/app/search', icon: Search, title: 'Search knowledge', desc: 'Semantic + keyword + graph', accent: '#fbbf24' },
-  { to: '/app/graph', icon: Waypoints, title: 'Explore the graph', desc: 'Entities and relationships', accent: '#34d399' },
+  { to: '/app/chat', icon: MessageSquare, title: 'Ask OOAD Question', desc: 'Grounded answers with exact chapter citations', accent: '#8b5cf6' },
+  { to: '/app/graph', icon: Waypoints, title: 'Explore UML Graph', desc: 'Entities, class hierarchies & relationships', accent: '#34d399' },
+  { to: '/app/search', icon: Search, title: 'Search Concepts', desc: 'Dense vectors + Fulltext + Graph traversal', accent: '#fbbf24' },
+  { to: '/app/documents', icon: FileText, title: 'Textbook Chunks', desc: 'Inspect sections & chapter headings', accent: '#22d3ee' },
 ]
 
 export default function Dashboard() {
@@ -55,8 +55,8 @@ export default function Dashboard() {
   return (
     <Page>
       <PageHeader
-        title="Your knowledge workspace"
-        subtitle="Documents, entities, and relationships — connected into a searchable knowledge graph."
+        title="Object-Oriented Modeling & Design Intelligence"
+        subtitle="Exploring 'Object-Oriented Modeling and Design with UML' (Blaha & Rumbaugh) — 22 Chapters, Class, State, and Interaction Models."
       />
 
       {/* Pipeline story */}

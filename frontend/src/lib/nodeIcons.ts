@@ -1,16 +1,29 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
-  BookOpen, Box, Building2, Calendar, CalendarClock, Circle, Cpu, Hash,
-  Lightbulb, MapPin, User,
+  BookOpen, Box, Briefcase, Building2, Calendar, CalendarClock, Circle, Cpu, Hash,
+  Layers, Lightbulb, MapPin, User, Workflow,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { entityColor } from './entities'
 
 // One glyph per entity type — the same icons the Entities page uses.
 const ICONS: Record<string, LucideIcon> = {
-  PERSON: User, ORGANIZATION: Building2, LOCATION: MapPin, EVENT: CalendarClock,
-  CONCEPT: Lightbulb, TECHNOLOGY: Cpu, OBJECT: Box, TOPIC: Hash, WORK: BookOpen, DATE: Calendar,
+  MODEL: Layers,
+  DIAGRAM: Workflow,
+  CASE_STUDY: Briefcase,
+  COMPONENT: Cpu,
+  ACTOR: User,
+  CONCEPT: Lightbulb,
+  PERSON: User,
+  ORGANIZATION: Building2,
+  LOCATION: MapPin,
+  EVENT: CalendarClock,
+  TECHNOLOGY: Cpu,
+  OBJECT: Box,
+  TOPIC: Hash,
+  WORK: BookOpen,
+  DATE: Calendar,
 }
 
 const cache = new Map<string, string>()

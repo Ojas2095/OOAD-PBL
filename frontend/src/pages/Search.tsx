@@ -50,8 +50,8 @@ export default function Search() {
   return (
     <Page>
       <PageHeader
-        title="Hybrid Search"
-        subtitle="One query, three retrievers — dense vectors, keyword full-text, and the knowledge graph — fused with reciprocal-rank fusion."
+        title="OOAD & UML Hybrid Search"
+        subtitle="Search across 'Object-Oriented Modeling and Design with UML' using fused dense embeddings, keyword full-text, and the knowledge graph."
       />
 
       {/* Search bar */}
@@ -61,7 +61,7 @@ export default function Search() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search across your knowledge base…"
+            placeholder="Search concepts (e.g. association class, statechart, ATM model, polymorphism)..."
             className="w-full rounded-xl border border-border bg-panel py-3 pl-11 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-faint focus:border-[color-mix(in_srgb,var(--color-cyan)_55%,transparent)] focus:ring-2 focus:ring-[rgba(34,211,238,0.14)]"
           />
         </div>

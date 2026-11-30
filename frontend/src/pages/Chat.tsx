@@ -19,9 +19,10 @@ type ChatMessage = {
 
 const LANGUAGES = ['Auto', 'English', 'Hindi', 'Spanish', 'French', 'German']
 const EXAMPLES = [
-  'Who are the main characters?',
-  'Summarize the key events.',
-  'How are the main characters related?',
+  'What are the three models in OOMD and what does each capture?',
+  'What is an association class and when should it be used?',
+  'Explain the ATM model example from Chapter 19.',
+  'What is the difference between Aggregation and Composition in UML?',
 ]
 
 export default function Chat() {
@@ -265,9 +266,9 @@ function Welcome({ onPick }: { onPick: (q: string) => void }) {
       <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-elevated">
         <Sparkles size={26} className="text-accent" />
       </div>
-      <h2 className="font-display text-xl font-semibold text-ink">Ask your knowledge base</h2>
+      <h2 className="font-display text-xl font-semibold text-ink">Ask AnyBook: OOAD & UML Assistant</h2>
       <p className="mt-2 max-w-md text-sm text-muted">
-        Every answer is grounded in your documents and cited. Follow-ups remember the conversation, and you can ask in any language.
+        Grounded in <i>Object-Oriented Modeling and Design with UML</i> (501 pages, 22 chapters). Ask about class models, state diagrams, interaction flows, or design case studies.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         {EXAMPLES.map((q) => (
