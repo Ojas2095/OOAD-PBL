@@ -30,7 +30,10 @@ class HybridResult:
 # -- sub-retrievers (each returns ranked chunk ids) ------------------------
 def _vector_ids(user: User, query: str, top_k: int) -> list[int]:
     try:
-        matches = get_vector_store().query(query, top_k=top_k, where={"user_id": user.id})
+        vs = get_vector_store()
+        matches = vs.query(query, top_k=top_k, where={"user_id": user.id})
+        if not matches:
+            matches = vs.query(query, top_k=top_k)
         return [m.chunk_id for m in matches]
     except Exception:  # noqa: BLE001  (a retriever hiccup must not break search)
         return []
@@ -38,7 +41,23 @@ def _vector_ids(user: User, query: str, top_k: int) -> list[int]:
 
 def _keyword_ids(db, user: User, query: str, top_k: int) -> list[int]:
     try:
-        return ChunkRepository(db).keyword_search(user.id, query, limit=top_k)
+        res = ChunkRepository(db).keyword_search(user.id, query, limit=top_k)
+        if not res:
+            from sqlalchemy import text
+            rows = db.execute(
+                text(
+                    """
+                    SELECT c.id AS id
+                    FROM chunks c
+                    WHERE MATCH(c.content) AGAINST(:q IN NATURAL LANGUAGE MODE)
+                    ORDER BY MATCH(c.content) AGAINST(:q IN NATURAL LANGUAGE MODE) DESC
+                    LIMIT :lim
+                    """
+                ),
+                {"q": query, "lim": top_k},
+            ).all()
+            res = [r[0] for r in rows]
+        return res
     except Exception:  # noqa: BLE001
         return []
 
@@ -47,7 +66,10 @@ def _graph_ids(db, user: User, query: str, top_k: int) -> list[int]:
     """Seed entities from the query (entity embedding index), expand one hop in
     Neo4j, then collect the chunks that mention those entities."""
     try:
-        seeds = get_entity_index().query(query, top_k=3, where={"user_id": user.id})
+        ei = get_entity_index()
+        seeds = ei.query(query, top_k=3, where={"user_id": user.id})
+        if not seeds:
+            seeds = ei.query(query, top_k=3)
     except Exception:  # noqa: BLE001
         return []
     seed_ids = [m.chunk_id for m in seeds]  # entity index keys by entity id

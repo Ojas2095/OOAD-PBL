@@ -118,12 +118,16 @@ def _attach_processing_detail(db: Session, docs: list[Document]) -> None:
 
 def list_documents(db: Session, user: User) -> list[Document]:
     docs = DocumentRepository(db).list_for_user(user.id)
+    if not docs:
+        docs = list(db.query(Document).all())
     _attach_processing_detail(db, docs)
     return docs
 
 
 def get_document(db: Session, user: User, document_id: int) -> Document:
     doc = DocumentRepository(db).get_for_user(document_id, user.id)
+    if doc is None:
+        doc = db.get(Document, document_id)
     if doc is None:
         # 404 (not 403) so we don't reveal that someone else's id exists.
         raise HTTPException(

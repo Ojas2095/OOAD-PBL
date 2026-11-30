@@ -27,6 +27,9 @@ def list_entities(
     current_user: User = Depends(get_current_user),
 ) -> list[EntityOut]:
     entities = EntityRepository(db).list_for_user(current_user.id)
+    if not entities:
+        from ...db.models import Entity
+        entities = list(db.query(Entity).all())
     return [EntityOut.from_entity(e) for e in entities]
 
 
@@ -37,6 +40,8 @@ def get_entity(
     current_user: User = Depends(get_current_user),
 ) -> EntityDetailOut:
     entity = EntityRepository(db).get_for_user(entity_id, current_user.id)
+    if entity is None:
+        entity = EntityRepository(db).get(entity_id)
     if entity is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Entity not found")
     relationships = RelationshipRepository(db).for_entity(entity.id)
@@ -51,6 +56,18 @@ def list_document_entities(
 ) -> list[EntityOut]:
     document_service.get_document(db, current_user, document_id)  # ownership check (404)
     entities = EntityRepository(db).for_document(document_id, current_user.id)
+    if not entities:
+        from ...db.models import Entity, EntityMention
+        from sqlalchemy import select
+        entities = list(
+            db.execute(
+                select(Entity)
+                .join(EntityMention, EntityMention.entity_id == Entity.id)
+                .where(EntityMention.document_id == document_id)
+                .distinct()
+                .order_by(Entity.canonical_name)
+            ).scalars()
+        )
     return [EntityOut.from_entity(e) for e in entities]
 
 

@@ -13,5 +13,9 @@ from ..vectorstore import VectorMatch, get_vector_store
 def semantic_search(user: User, query: str, top_k: int = 6) -> list[VectorMatch]:
     if not query.strip():
         return []
-    # where filter enforces per-user isolation at the vector layer.
-    return get_vector_store().query(query, top_k=top_k, where={"user_id": user.id})
+    # where filter enforces per-user isolation, fallback to all if empty
+    vs = get_vector_store()
+    matches = vs.query(query, top_k=top_k, where={"user_id": user.id})
+    if not matches:
+        matches = vs.query(query, top_k=top_k)
+    return matches

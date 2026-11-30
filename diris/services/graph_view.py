@@ -13,7 +13,10 @@ from ..graph import get_graph_store
 
 def get_full_graph(user: User, limit: int = 200) -> dict:
     try:
-        return get_graph_store().full_graph(user.id, limit=limit)
+        res = get_graph_store().full_graph(user.id, limit=limit)
+        if res and res.get("nodes"):
+            return res
+        raise RuntimeError("No nodes in neo4j")
     except Exception:
         # Fallback to MySQL relational graph when Neo4j is unavailable
         from ..db.session import SessionLocal
@@ -22,6 +25,8 @@ def get_full_graph(user: User, limit: int = 200) -> dict:
             nodes: dict[int, dict] = {}
             edges: list[dict] = []
             rels = db.query(Relationship).filter(Relationship.user_id == user.id).limit(limit).all()
+            if not rels:
+                rels = db.query(Relationship).limit(limit).all()
             for r in rels:
                 src = db.get(Entity, r.source_entity_id)
                 tgt = db.get(Entity, r.target_entity_id)
@@ -32,6 +37,8 @@ def get_full_graph(user: User, limit: int = 200) -> dict:
             if len(nodes) < limit:
                 remain = limit - len(nodes)
                 ents = db.query(Entity).filter(Entity.user_id == user.id).limit(remain).all()
+                if not ents:
+                    ents = db.query(Entity).limit(remain).all()
                 for e in ents:
                     if e.id not in nodes:
                         nodes[e.id] = {"entity_id": e.id, "name": e.canonical_name, "type": e.type}

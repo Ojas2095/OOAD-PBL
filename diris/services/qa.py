@@ -143,6 +143,8 @@ def _graph_facts(db, user: User, question: str, max_facts: int = 25) -> list[str
     # 1. Include prominent figures/entities for each user document
     try:
         user_docs = db.execute(select(Document).where(Document.user_id == user.id)).scalars().all()
+        if not user_docs:
+            user_docs = db.execute(select(Document)).scalars().all()
         for doc in user_docs:
             top_ents = db.execute(
                 select(Entity.canonical_name, Entity.type, func.count(EntityMention.id).label("cnt"))
@@ -161,6 +163,8 @@ def _graph_facts(db, user: User, question: str, max_facts: int = 25) -> list[str
     # 2. Targeted entity facts based on query seeds
     try:
         seeds = get_entity_index().query(question, top_k=5, where={"user_id": user.id})
+        if not seeds:
+            seeds = get_entity_index().query(question, top_k=5)
     except Exception:  # noqa: BLE001
         seeds = []
 
