@@ -13,6 +13,7 @@ from ..config import settings
 
 _MD_HEADING = re.compile(r"^(#{1,6})\s+(.*)")
 _HTML_HEADING = re.compile(r"^<h[1-6][^>]*>(.*?)</h[1-6]>", re.IGNORECASE)
+_BOOK_HEADING = re.compile(r"^(chapter\s+\d+.*|[0-9]{1,2}\.[0-9]{1,2}\s+[A-Z].*|appendix\s+[a-z].*)", re.IGNORECASE)
 
 
 def _detect_heading(paragraph: str) -> str | None:
@@ -24,6 +25,9 @@ def _detect_heading(paragraph: str) -> str | None:
     html = _HTML_HEADING.match(first_line)
     if html:
         return re.sub(r"<[^>]+>", "", html.group(1)).strip()[:255]
+    book = _BOOK_HEADING.match(first_line)
+    if book:
+        return book.group(1).strip()[:255]
     return None
 
 

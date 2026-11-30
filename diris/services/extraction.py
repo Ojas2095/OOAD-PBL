@@ -71,6 +71,10 @@ def extract_document(
     if only_chunk_ids is not None:  # incremental: extract only the added chunks
         wanted = set(only_chunk_ids)
         chunks = [c for c in chunks if c.id in wanted]
+    from ..config import settings
+    if settings.max_extraction_chunks > 0 and len(chunks) > settings.max_extraction_chunks:
+        stride = len(chunks) / settings.max_extraction_chunks
+        chunks = [chunks[int(i * stride)] for i in range(settings.max_extraction_chunks)]
     extractor = get_extractor()
     resolver = EntityResolver(db, get_entity_index())
     rel_repo = RelationshipRepository(db)

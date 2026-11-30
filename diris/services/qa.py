@@ -84,10 +84,11 @@ def answer_grounded(
                 doc = db.get(Document, r.document_id)
                 doc_cache[r.document_id] = doc.original_filename if doc else ""
             doc_name = doc_cache[r.document_id]
-        doc_header = f"[{i}] (Document: {doc_name})" if doc_name else f"[{i}]"
+        sec_info = f" § {r.section}" if getattr(r, "section", None) else ""
+        doc_header = f"[{i}] (Document: {doc_name}{sec_info})" if doc_name else f"[{i}]"
         chunk_lines.append(f"{doc_header}\n{r.content}")
 
-    directive = answer_language or "the same language as the QUESTION above"
+    directive = answer_language or "English (or match the language of the QUESTION if non-English)"
     prompt = _build_prompt(user_message, chunk_lines, graph_facts, directive)
     data = get_llm().extract_json(prompt, system=QA_SYSTEM)
 

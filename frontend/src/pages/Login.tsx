@@ -73,7 +73,7 @@ export function AuthShell({
           className="pointer-events-none absolute inset-0"
           style={{ background: 'radial-gradient(600px 400px at 20% 15%, rgba(34,211,238,0.10), transparent 60%)' }}
         />
-        <img src="/logo.png" alt="DIRIS — Data. Insight. Relationships." className="relative w-72" />
+        <img src="/logo.png" alt="AnyBook — Knowledge Intelligence" className="relative w-72" />
         <div className="relative max-w-md space-y-7">
           <h2 className="font-display text-[32px] font-semibold leading-[1.15] tracking-tight text-ink">
             Turn documents into a queryable web of knowledge.
@@ -102,7 +102,7 @@ export function AuthShell({
         <div className="w-full max-w-sm rise">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <img src="/mark.png" alt="DIRIS" className="h-10 w-10 rounded-xl ring-1 ring-border" />
-            <span className="font-display text-xl font-bold text-ink">DIRIS</span>
+            <span className="font-display text-xl font-bold text-ink">AnyBook</span>
           </div>
           <h1 className="font-display text-[26px] font-semibold tracking-tight text-ink">{title}</h1>
           {subtitle && <p className="mt-1.5 text-sm text-muted">{subtitle}</p>}

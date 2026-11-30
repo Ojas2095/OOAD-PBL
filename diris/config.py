@@ -25,7 +25,7 @@ class Settings:
 
     model: str = os.getenv("DIRIS_MODEL", "claude-opus-5")        # anthropic model
     groq_model: str = os.getenv("DIRIS_GROQ_MODEL", "openai/gpt-oss-120b")
-    gemini_model: str = os.getenv("DIRIS_GEMINI_MODEL", "gemini-3.1-flash-lite")
+    gemini_model: str = os.getenv("DIRIS_GEMINI_MODEL", "gemini-flash-lite-latest")
 
     # Hard ceiling on any single LLM HTTP call so a stalled socket fails loudly
     # instead of freezing a background job forever.
@@ -40,11 +40,11 @@ class Settings:
     store_dir: Path = Path(os.getenv("DIRIS_STORE_DIR", "data/store"))
 
     # Chunking
-    chunk_chars: int = 1400          # target characters per chunk
-    chunk_overlap: int = 200         # overlap between consecutive chunks
+    chunk_chars: int = 2400          # target characters per chunk
+    chunk_overlap: int = 300         # overlap between consecutive chunks
 
     # Retrieval
-    vector_top_k: int = 6
+    vector_top_k: int = 10
     graph_hops: int = 1              # neighborhood radius around matched entities
 
     # Database (MySQL). Driven entirely by env so Docker vs native is a URL swap.
@@ -76,6 +76,7 @@ class Settings:
     neo4j_password: str = os.getenv("DIRIS_NEO4J_PASSWORD", "dirispassword")
 
     # Entity extraction & resolution (Milestone 6)
+    max_extraction_chunks: int = int(os.getenv("DIRIS_MAX_EXTRACTION_CHUNKS", "100"))
     extraction_model: str = os.getenv("DIRIS_EXTRACTION_MODEL", "claude-sonnet-5")
     chroma_entity_collection: str = os.getenv(
         "DIRIS_CHROMA_ENTITY_COLLECTION", "diris_entities"

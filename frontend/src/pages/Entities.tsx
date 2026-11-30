@@ -61,7 +61,7 @@ export default function Entities() {
     <Page>
       <PageHeader
         title="Entities"
-        subtitle="Every entity DIRIS resolved across your documents — filter, inspect, and trace its relationships."
+        subtitle="Every entity AnyBook resolved across your documents — filter, inspect, and trace its relationships."
       />
 
       {/* Toolbar */}

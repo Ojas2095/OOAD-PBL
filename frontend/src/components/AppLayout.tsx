@@ -38,7 +38,7 @@ function SidebarContent({ email, online, onNavigate, onLogout }: {
       <div className="flex items-center gap-3 px-5 pb-5 pt-6">
         <img src="/mark.png" alt="DIRIS" className="h-9 w-9 rounded-xl ring-1 ring-border" />
         <div className="leading-tight">
-          <div className="font-display text-[17px] font-bold tracking-wide text-ink">DIRIS</div>
+          <div className="font-display text-[17px] font-bold tracking-wide text-ink">AnyBook</div>
           <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
             Knowledge Intelligence
           </div>
@@ -160,7 +160,7 @@ export default function AppLayout() {
             <Menu size={20} />
           </button>
           <img src="/mark.png" alt="DIRIS" className="h-7 w-7 rounded-lg ring-1 ring-border" />
-          <span className="font-display font-bold text-ink">DIRIS</span>
+          <span className="font-display font-bold text-ink">AnyBook</span>
         </header>
 
         <main className="min-h-0 flex-1 overflow-hidden">

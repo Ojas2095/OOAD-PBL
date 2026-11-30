@@ -128,7 +128,7 @@ export default function Documents() {
     <Page>
       <PageHeader
         title="Documents"
-        subtitle="Ingest sources — DIRIS extracts chunks, entities, and relationships into your knowledge graph."
+        subtitle="Ingest sources — AnyBook extracts chunks, entities, and relationships into your knowledge graph."
         actions={
           <Button variant="primary" onClick={() => fileInput.current?.click()} loading={uploading}>
             <Upload size={16} /> Upload document

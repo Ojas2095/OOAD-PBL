@@ -1,11 +1,16 @@
-# DIRIS — Data Injection and Retrieval System
+# AnyBook — Intelligent Document & Book Intelligence Platform
 
 <p align="center">
-  <img src="LOGO.png" alt="DIRIS Logo" width="220" />
+  <img src="LOGO.png" alt="AnyBook Logo" width="220" />
 </p>
 
 <p align="center">
-  <strong>Next-Generation Knowledge-Graph-Powered Document Intelligence & Hybrid RAG Platform</strong>
+  <strong>Next-Generation Knowledge-Graph-Powered Book Intelligence & Hybrid RAG Platform</strong>
+</p>
+
+<p align="center">
+  <em>Project for Object-Oriented Analysis and Design (OOAD PBL)</em><br/>
+  <strong>Maintainer / Developer:</strong> Ojaswee Upadhyay
 </p>
 
 <p align="center">
@@ -16,26 +21,18 @@
   <img src="https://img.shields.io/badge/Neo4j-5.x-008CC1?logo=neo4j&logoColor=white" alt="Neo4j" />
   <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white" alt="MySQL" />
   <img src="https://img.shields.io/badge/ChromaDB-Vector_Store-FF6F00" alt="ChromaDB" />
-  <a href="https://diris-arnav.duckdns.org"><img src="https://img.shields.io/badge/Live_Demo-diris--arnav.duckdns.org-00C2FF?logo=googlechrome&logoColor=white" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" />
 </p>
 
 ---
 
-## 🌐 Live Deployment
-
-> 🚀 **Live Demo:** [https://diris-arnav.duckdns.org](https://diris-arnav.duckdns.org)  
-> Hosted on Oracle Cloud Infrastructure (OCI Ampere A1, Ubuntu 22.04) with automated TLS via Caddy.
-
----
-
 ## 🌟 Overview
 
-**DIRIS** (*Data Injection and Retrieval System*) bridges the gap between raw unstructured documents and explainable, grounded intelligence. 
+**AnyBook** bridges the gap between raw textbooks / complex technical documentation and explainable, grounded intelligence.
 
-Traditional RAG systems rely solely on dense vector similarity, which frequently misses multi-hop relationships, struggles with document-wide thematic questions, and hallucinates answers. DIRIS solves this by extracting an **evolving Knowledge Graph** directly from your documents and answering queries via **Tri-Store Hybrid Retrieval** (Dense Vector + Lexical BM25 + Graph Neighborhood Traversal) fused through **Reciprocal Rank Fusion (RRF)**.
+Traditional RAG systems rely solely on dense vector similarity, which frequently misses multi-hop relationships, struggles with book-wide thematic questions, and hallucinates answers. AnyBook solves this by extracting an **evolving Knowledge Graph** directly from your books and answering queries via **Tri-Store Hybrid Retrieval** (Dense Vector + Lexical BM25 + Graph Neighborhood Traversal) fused through **Reciprocal Rank Fusion (RRF)**.
 
-Answers are **grounded, cited, verifiable, and multilingual**, capable of performing complex synthesis (e.g. comparing literary tones, identifying key character networks) while strictly refusing to fabricate ungrounded claims.
+Answers are **grounded, cited, verifiable, and multilingual**, capable of performing complex synthesis across chapters while strictly refusing to fabricate ungrounded claims.
 
 ---
 
@@ -43,12 +40,12 @@ Answers are **grounded, cited, verifiable, and multilingual**, capable of perfor
 
 ### 1. Unified Knowledge Workspace
 *Central operational dashboard tracking real-time document library stats, chunk counts, extracted entities, and knowledge graph edges.*
-![DIRIS Overview](docs/images/overview.png)
+![AnyBook Overview](docs/images/overview.png)
 
 ---
 
 ### 2. Interactive Knowledge Graph Explorer
-*Live projection of extracted entities (People, Locations, Concepts, Organizations) and their relationships powered by Neo4j and vis-network.*
+*Live projection of extracted entities (Concepts, Classes, Models, Organizations) and their relationships powered by Neo4j and vis-network.*
 ![Knowledge Graph](docs/images/knowledge_graph.png)
 
 ---
@@ -147,8 +144,8 @@ flowchart TD
 ### Step 1: Clone & Configure
 
 ```bash
-git clone https://github.com/ArnavGarg7/Diris.git
-cd Diris
+git clone https://github.com/Ojas2095/OOAD-PBL.git
+cd OOAD-PBL
 
 # Copy environment configuration
 cp .env.example .env
@@ -236,5 +233,14 @@ python -m eval.retrieval
 # Hallucination benchmark (validates refusal rates on ungrounded questions)
 python -m eval.hallucination
 ```
+
+---
+
+## 📜 Acknowledgments & Attribution
+
+- **Developed for:** Object-Oriented Analysis & Design - Project Based Learning (OOAD PBL).
+- **Maintainer:** Ojaswee Upadhyay
+- **Foundation Architecture:** Adapted from the open-source [DIRIS](https://github.com/ArnavGarg7/Diris) Knowledge-Graph Hybrid RAG framework by Arnav Garg.
+
 
 

@@ -24,6 +24,7 @@ class HybridResult:
     content: str
     score: float
     sources: list[str]  # which retrievers contributed (vector/keyword/graph)
+    section: str | None = None
 
 
 # -- sub-retrievers (each returns ranked chunk ids) ------------------------
@@ -120,6 +121,7 @@ def hybrid_search(db, user: User, query: str, top_k: int = 6) -> list[HybridResu
                 content=chunk.content,
                 score=scores.get(cid, 0.0),
                 sources=sorted(sources.get(cid, [])),
+                section=chunk.section,
             )
         )
     return results
