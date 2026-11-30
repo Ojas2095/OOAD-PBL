@@ -26,6 +26,18 @@ const GROUPS: { label: string; items: NavItem[] }[] = [
   },
 ]
 
+function AnyBookIcon({ size = 'h-8 w-8' }: { size?: string }) {
+  return (
+    <div className={`flex items-center justify-center rounded-xl bg-gradient-to-tr from-cyan-500 via-sky-400 to-indigo-500 shadow-md shadow-cyan-500/20 ring-1 ring-white/20 text-slate-950 ${size}`}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" fill="currentColor" fillOpacity="0.2" />
+        <path d="M6 6h10" />
+        <path d="M6 10h10" />
+      </svg>
+    </div>
+  )
+}
+
 function SidebarContent({ email, online, onNavigate, onLogout }: {
   email: string | null
   online: boolean
@@ -36,7 +48,7 @@ function SidebarContent({ email, online, onNavigate, onLogout }: {
     <div className="flex h-full flex-col">
       {/* Brand */}
       <div className="flex items-center gap-3 px-5 pb-5 pt-6">
-        <img src="/mark.png" alt="DIRIS" className="h-9 w-9 rounded-xl ring-1 ring-border" />
+        <AnyBookIcon size="h-9 w-9" />
         <div className="leading-tight">
           <div className="font-display text-[17px] font-bold tracking-wide text-ink">AnyBook</div>
           <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
@@ -159,7 +171,7 @@ export default function AppLayout() {
           <button onClick={() => setDrawer(true)} aria-label="Open navigation" className="text-muted hover:text-ink">
             <Menu size={20} />
           </button>
-          <img src="/mark.png" alt="DIRIS" className="h-7 w-7 rounded-lg ring-1 ring-border" />
+          <AnyBookIcon size="h-7 w-7" />
           <span className="font-display font-bold text-ink">AnyBook</span>
         </header>
 

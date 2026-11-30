@@ -55,6 +55,28 @@ const FEATURES = [
   { icon: Languages, text: 'Multilingual — ask in your language' },
 ]
 
+export function AnyBookBrand() {
+  return (
+    <div className="flex items-center gap-3.5">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-cyan-500 via-sky-400 to-indigo-500 shadow-lg shadow-cyan-500/25 ring-1 ring-white/20">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 text-slate-950">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" fill="currentColor" fillOpacity="0.2" />
+          <path d="M6 6h10" />
+          <path d="M6 10h10" />
+          <path d="M6 14h6" />
+        </svg>
+      </div>
+      <div>
+        <div className="font-display text-2xl font-bold tracking-tight text-ink flex items-center gap-2">
+          <span>AnyBook</span>
+          <span className="rounded-md bg-cyan-500/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-400 ring-1 ring-cyan-500/30">AI</span>
+        </div>
+        <p className="font-mono text-[10px] tracking-widest text-muted uppercase">Knowledge Intelligence</p>
+      </div>
+    </div>
+  )
+}
+
 export function AuthShell({
   title,
   subtitle,
@@ -73,7 +95,7 @@ export function AuthShell({
           className="pointer-events-none absolute inset-0"
           style={{ background: 'radial-gradient(600px 400px at 20% 15%, rgba(34,211,238,0.10), transparent 60%)' }}
         />
-        <img src="/logo.png" alt="AnyBook — Knowledge Intelligence" className="relative w-72" />
+        <AnyBookBrand />
         <div className="relative max-w-md space-y-7">
           <h2 className="font-display text-[32px] font-semibold leading-[1.15] tracking-tight text-ink">
             Turn documents into a queryable web of knowledge.
@@ -100,9 +122,8 @@ export function AuthShell({
       {/* Form */}
       <div className="flex items-center justify-center p-6">
         <div className="w-full max-w-sm rise">
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <img src="/mark.png" alt="DIRIS" className="h-10 w-10 rounded-xl ring-1 ring-border" />
-            <span className="font-display text-xl font-bold text-ink">AnyBook</span>
+          <div className="mb-8 lg:hidden">
+            <AnyBookBrand />
           </div>
           <h1 className="font-display text-[26px] font-semibold tracking-tight text-ink">{title}</h1>
           {subtitle && <p className="mt-1.5 text-sm text-muted">{subtitle}</p>}
